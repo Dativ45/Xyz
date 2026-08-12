@@ -1,0 +1,14 @@
+{
+  "name": "سوپراپ مالی | داشبورد جامع",
+  "short_name": "سوپراپ",
+  "description": "داشبورد جامع نرخ ارز، طلا، نتایج زنده فوتبال، باکس آفیس و مشاور هوشمند وام",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a1a",
+  "theme_color": "#0a0a1a",
+  "dir": "rtl",
+  "lang": "fa",
+  "categories": ["finance", "utilities", "sports"]
+}

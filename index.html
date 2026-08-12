@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐷 پلن B | بازی اقساط + خبرخوان وام</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --pink: #ff6b9d;
+            --purple: #c44dff;
+            --mint: #34e89e;
+            --sky: #4dc9f6;
+            --gold: #ffd700;
+            --bg: #1a0a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #0d1b2a 30%, #1a2e1a 60%, #2e1a0a 100%);
+            padding: 10px;
+            min-height: 100vh;
+            color: #e0d0f0;
+        }
+
+        /* استیکرهای شناور */
+        .floating-sticker {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatAround 12s infinite ease-in-out;
+            opacity: 0.4;
+            font-size: 2em;
+        }
+        @keyframes floatAround {
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(40px, -30px) rotate(8deg);
+            }
+            50% {
+                transform: translate(-30px, -50px) rotate(-8deg);
+            }
+            75% {
+                transform: translate(-40px, -15px) rotate(5deg);
+            }
+        }
+        .floating-sticker:nth-child(1) {
+            top: 3%;
+            left: 3%;
+            font-size: 3em;
+            animation-delay: 0s;
+        }
+        .floating-sticker:nth-child(2) {
+            top: 10%;
+            right: 5%;
+            font-size: 2.5em;
+            animation-delay: 3s;
+        }
+        .floating-sticker:nth-child(3) {
+            bottom: 15%;
+            left: 5%;
+            font-size: 3.5em;
+            animation-delay: 6s;
+        }
+        .floating-sticker:nth-child(4) {
+            bottom: 8%;
+            right: 8%;
+            font-size: 2em;
+            animation-delay: 9s;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(20, 10, 40, 0.85);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* تب‌ها */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            padding: 10px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            overflow-x: auto;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaa;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8em;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 140, 0, 0.2));
+            color: #ffd700;
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+        .tab-content {
+            display: none;
+            padding: 15px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* هدر */
+        .header {
+            background: linear-gradient(135deg, #2e1a4a 0%, #1a2e4a 50%, #1a4a2e 100%);
+            color: #ffd700;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        .header .mascot {
+            font-size: 2em;
+            animation: bounce 1.5s infinite;
+            display: inline-block;
+        }
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        .header h1 {
+            font-size: 1.5em;
+            margin: 5px 0;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 1.2em;
+            color: #ffd700;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px dashed rgba(255, 215, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* خبرخوان */
+        .news-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+        .news-card {
+            background: rgba(30, 15, 50, 0.7);
+            border-radius: 15px;
+            padding: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .news-card:hover {
+            border-color: rgba(255, 215, 0, 0.5);
+            transform: translateX(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .news-card.featured {
+            border-color: #ffd700;
+            background: rgba(255, 215, 0, 0.08);
+        }
+        .news-card.featured::before {
+            content: '🔥 داغ';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff4444;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.7em;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+        .news-card .bank-logo {
+            font-size: 2em;
+            display: inline-block;
+            margin-left: 10px;
+        }
+        .news-card .news-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .news-card .bank-name {
+            font-weight: bold;
+            color: #ffd700;
+            font-size: 0.9em;
+        }
+        .news-card .news-date {
+            font-size: 0.7em;
+            color: #888;
+        }
+        .news-card h3 {
+            color: #fff;
+            font-size: 0.95em;
+            margin: 6px 0;
+            line-height: 1.4;
+        }
+        .news-card .news-details {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            font-size: 0.8em;
+        }
+        .news-card .detail-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 12px;
+            border-radius: 15px;
+            color: #ccc;
+        }
+        .news-card .detail-item strong {
+            color: #ffd700;
+        }
+        .news-card .news-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        .news-tag {
+            background: rgba(52, 232, 158, 0.15);
+            color: #34e89e;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            border: 1px solid rgba(52, 232, 158, 0.3);
+        }
+        .news-tag.warning {
+            background: rgba(255, 140, 0, 0.15);
+            color: #ff8c00;
+            border-color: rgba(255, 140, 0, 0.3);
+        }
+        .news-tag.new {
+            background: rgba(77, 201, 246, 0.15);
+            color: #4dc9f6;
+            border-color: rgba(77, 201, 246, 0.3);
+        }
+
+        /* فیلتر */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: #aaa;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.75em;
+            transition: all 0.3s;
+        }
+        .filter-btn.active {
+            background: rgba(255, 215, 0, 0.2);
+            color: #ffd700;
+            border-color: #ffd700;
+        }
+        .search-input {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            flex: 1;
+            min-width: 150px;
+        }
+        .search-input::placeholder {
+            color: #666;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        /* کالکشن و اقساط (خلاصه) */
+        .mini-collection {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        .mini-char {
+            font-size: 1.8em;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .mini-char.locked {
+            filter: grayscale(100%);
+            opacity: 0.3;
+        }
+        .mini-char:hover {
+            transform: scale(1.3);
+        }
+
+        /* ذرات */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1001;
+        }
+        .particle {
+            position: absolute;
+            font-size: 1.5em;
+            animation: particleFall 1.5s ease-out forwards;
+        }
+        @keyframes particleFall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* مودال */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        .modal-box {
+            background: linear-gradient(135deg, #2e1a4a, #1a2e4a);
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 60px rgba(255, 215, 0, 0.4);
+            animation: modalPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        @keyframes modalPop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .modal-btn {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1a0a2e;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        /* نمودار */
+        .chart-box {
+            background: rgba(30, 15, 50, 0.5);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            margin: 10px 0;
+        }
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+
+        /* اقساط */
+        .installment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .installment-item {
+            background: rgba(30, 15, 50, 0.6);
+            border-radius: 15px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 2px solid rgba(255, 215, 0, 0.15);
+            transition: all 0.4s;
+        }
+        .installment-item.paid {
+            border-color: #34e89e;
+            background: rgba(52, 232, 158, 0.1);
+        }
+        .pay-btn {
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #1a0a2e;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            height: 15px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #ffd700, #ff8c00);
+            height: 100%;
+            border-radius: 15px;
+            transition: width 0.5s ease;
+        }
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8em;
+            margin: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- استیکرهای شناور -->
+    <div class="floating-sticker">🏰</div>
+    <div class="floating-sticker">🐉</div>
+    <div class="floating-sticker">⚔️</div>
+    <div class="floating-sticker">💎</div>
+    <div class="particles" id="particlesContainer"></div>
+
+    <div class="container">
+        <div class="header">
+            <span class="mascot">🏰📰🐉</span>
+            <h1>⚔️ بازی اقساط + خبرخوان وام</h1>
+            <p style="font-size:0.8em;">پرداخت کن | قهرمان بگیر | از وام‌های جدید باخبر شو!</p>
+        </div>
+
+        <!-- تب‌ها -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('news')">📰 خبرخوان وام</button>
+            <button class="tab-btn" onclick="switchTab('game')">🎮 بازی اقساط</button>
+            <button class="tab-btn" onclick="switchTab('chart')">📈 نمودار</button>
+        </div>
+
+        <!-- تب خبرخوان -->
+        <div class="tab-content active" id="tab-news">
+            <div class="section">
+                <h2 class="section-title">📰 آخرین طرح‌های وام قرض‌الحسنه</h2>
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterNews('all', this)">همه</button>
+                    <button class="filter-btn" onclick="filterNews('hot', this)">🔥 داغ</button>
+                    <button class="filter-btn" onclick="filterNews('new', this)">🆕 جدید</button>
+                    <button class="filter-btn" onclick="filterNews('bank', this)">🏦 بانکی</button>
+                    <button class="filter-btn" onclick="filterNews('special', this)">⭐ ویژه</button>
+                    <input type="text" class="search-input" placeholder="🔍 جستجوی وام یا بانک..." id="searchInput" oninput="filterNews(null, null)">
+                </div>
+                <div class="news-feed" id="newsFeed"></div>
+            </div>
+        </div>
+
+        <!-- تب بازی -->
+        <div class="tab-content" id="tab-game">
+            <div class="section">
+                <h2 class="section-title">🎖️ کلکسیون قهرمانان</h2>
+                <div class="mini-collection" id="miniCollection"></div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar" style="width:0%;"></div>
+                </div>
+                <p style="text-align:center;font-size:0.8em;color:#aaa;">
+                    قهرمان‌ها: <span id="unlockedCount">۰</span>/<span id="totalCount">۱۲</span>
+                </p>
+            </div>
+            <div class="section">
+                <h2 class="section-title">📜 طومار اقساط</h2>
+                <div class="installment-list" id="installmentList"></div>
+                <div style="text-align:center;margin-top:10px;">
+                    <button class="reset-btn" onclick="resetAll()">🔄 شروع دوباره</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- تب نمودار -->
+        <div class="tab-content" id="tab-chart">
+            <div class="section">
+                <h2 class="section-title">📈 نمودار پرداخت‌ها</h2>
+                <div class="chart-box">
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال جایزه -->
+    <div class="modal-overlay" id="rewardModal" style="display:none;">
+        <div class="modal-box">
+            <span style="font-size:5em;display:block;" id="modalCharacter">🦄</span>
+            <h2 style="color:#ffd700;margin:10px 0;" id="modalTitle">عنوان</h2>
+            <p style="color:#ccc;" id="modalText">متن</p>
+            <button class="modal-btn" onclick="closeModal()">✨ ادامه بده!</button>
+        </div>
+    </div>
+
+    <!-- مودال جزئیات خبر -->
+    <div class="modal-overlay" id="newsModal" style="display:none;">
+        <div class="modal-box" id="newsModalContent"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js">
+    </script>
+    <script>
+        // ============ دیتابیس اخبار وام ============
+        const NEWS_DATA = [
+            {
+                id: 1,
+                bank: 'بانک رسالت',
+                logo: '🏦',
+                title: 'وام قرض‌الحسنه ۳۰۰ میلیونی با سپرده ۶ ماهه',
+                date: '۱۴۰۳/۰۸/۱۰',
+                summary: 'با میانگین حساب ۱۰۰ میلیون تومان به مدت ۶ ماه، می‌توانید تا ۳۰۰ میلیون تومان وام با کارمزد ۴٪ دریافت کنید.',
+                amount: '۳۰۰ میلیون',
+                rate: '۴٪',
+                duration: '۳۶ ماه',
+                minDeposit: '۱۰۰ میلیون',
+                waitTime: '۶ ماه',
+                tags: ['hot', 'bank', 'special'],
+                featured: true,
+                details: 'طرح جدید بانک رسالت: با افتتاح حساب قرض‌الحسنه و نگهداری میانگین ۱۰۰ میلیون تومان به مدت ۶ ماه، امتیاز وام ۳۰۰ میلیونی با نرخ کارمزد ۴٪ و بازپرداخت ۳۶ ماهه دریافت کنید. سقف وام تا ۳ برابر میانگین حساب قابل افزایش است.',
+                link: '#',
+            },
+            {
+                id: 2,
+                bank: 'بانک مهر ایران',
+                logo: '🏛️',
+                title: 'طرح ویژه: وام ۲۰۰ میلیونی بدون سپرده اولیه',
+                date: '۱۴۰۳/۰۸/۰۸',
+                summary: 'وام قرض‌الحسنه ۲۰۰ میلیونی با بازپرداخت ۴۸ ماهه. فقط کافیست گردش حساب مناسب داشته باشید.',
+                amount: '۲۰۰ میلیون',
+                rate: '۴٪',
+                duration: '۴۸ ماه',
+                minDeposit: 'نیاز به گردش حساب',
+                waitTime: '۳ ماه',
+                tags: ['new', 'bank'],
+                featured: false,
+                details: 'بانک مهر ایران طرح جدیدی ارائه کرده که بدون نیاز به سپرده اولیه ثابت، با گردش حساب مناسب (میانگین ۵۰ میلیون در ۳ ماه) می‌توانید ۲۰۰ میلیون تومان وام بگیرید.',
+                link: '#',
+            },
+            {
+                id: 3,
+                bank: 'صندوق قرض‌الحسنه امداد',
+                logo: '🤝',
+                title: 'وام فوری ۱۰۰ میلیونی برای کارآفرینان',
+                date: '۱۴۰۳/۰۸/۰۵',
+                summary: 'تسهیلات ویژه برای کسب‌وکارهای کوچک با سود ۲٪ و تنفس ۶ ماهه.',
+                amount: '۱۰۰ میلیون',
+                rate: '۲٪',
+                duration: '۲۴ ماه',
+                minDeposit: '۵۰ میلیون',
+                waitTime: '۱ ماه',
+                tags: ['special', 'new'],
+                featured: true,
+                details: 'صندوق امداد با همکاری معاونت اشتغال، وام ۱۰۰ میلیونی با نرخ استثنایی ۲٪ و ۶ ماه تنفس برای کارآفرینان ارائه می‌دهد.',
+                link: '#',
+            },
+            {
+                id: 4,
+                bank: 'بانک ملی',
+                logo: '🏢',
+                title: 'طرح سپرده ۵۰۰ میلیونی + وام ۱ میلیاردی',
+                date: '۱۴۰۳/۰۸/۰۱',
+                summary: 'با سپرده‌گذاری ۵۰۰ میلیونی، تا ۱ میلیارد وام با نرخ ترکیبی بگیرید.',
+                amount: '۱ میلیارد',
+                rate: 'ترکیبی',
+                duration: '۴۸ ماه',
+                minDeposit: '۵۰۰ میلیون',
+                waitTime: '۲ ماه',
+                tags: ['bank', 'special'],
+                featured: false,
+                details: 'بانک ملی طرح سپرده‌گذاری ویژه دارد: ۵۰۰ میلیون سپرده کنید و تا ۱ میلیارد وام بگیرید. نرخ سود سپرده ۲۳٪ و نرخ وام ۴٪ است.',
+                link: '#',
+            },
+            {
+                id: 5,
+                bank: 'بانک ملت',
+                logo: '🏦',
+                title: 'وام قرض‌الحسنه ۳۰۰ میلیونی ملت',
+                date: '۱۴۰۳/۰۷/۲۸',
+                summary: 'وام ۳۰۰ میلیونی با سپرده ۱۵۰ میلیونی و بازپرداخت ۳۶ ماهه.',
+                amount: '۳۰۰ میلیون',
+                rate: '۴٪',
+                duration: '۳۶ ماه',
+                minDeposit: '۱۵۰ میلیون',
+                waitTime: '۴ ماه',
+                tags: ['bank'],
+                featured: false,
+                details: 'بانک ملت با میانگین حساب ۱۵۰ میلیون تومان در ۴ ماه، ۳۰۰ میلیون وام قرض‌الحسنه با کارمزد ۴٪ و اقساط ۳۶ ماهه پرداخت می‌کند.',
+                link: '#',
+            },
+            {
+                id: 6,
+                bank: 'مؤسسه فارابی',
+                logo: '⭐',
+                title: 'سپرده ۳۹.۵٪ + وام ۲۸۰ میلیونی',
+                date: '۱۴۰۳/۰۷/۲۰',
+                summary: 'طرح ترکیبی: سپرده با سود ۳۹.۵٪ و وام با همان نرخ. بهترین گزینه برای سرمایه‌گذاری!',
+                amount: '۲۸۰ میلیون',
+                rate: '۳۹.۵٪',
+                duration: '۳۰ ماه',
+                minDeposit: 'متغیر',
+                waitTime: '۱ ماه',
+                tags: ['hot', 'special', 'new'],
+                featured: true,
+                details: 'مؤسسه فارابی: سپرده‌گذاری با سود علی‌الحساب ۳۹.۵٪ و امکان دریافت وام ۲۸۰ میلیونی با همان نرخ. این طرح برای افرادی که می‌خواهند هم سپرده سود بالا داشته باشند و هم وام بگیرند، ایده‌آل است.',
+                link: '#',
+            },
+            {
+                id: 7,
+                bank: 'بانک سینا',
+                logo: '🏪',
+                title: 'وام جعاله ۱۵۰ میلیونی برای تعمیرات',
+                date: '۱۴۰۳/۰۷/۱۵',
+                summary: 'وام ۱۵۰ میلیونی جعاله با نرخ ۴٪ ویژه تعمیرات منزل.',
+                amount: '۱۵۰ میلیون',
+                rate: '۴٪',
+                duration: '۲۴ ماه',
+                minDeposit: '۷۰ میلیون',
+                waitTime: '۳ ماه',
+                tags: ['bank'],
+                featured: false,
+                details: 'بانک سینا: وام جعاله ۱۵۰ میلیونی با سپرده ۷۰ میلیونی و بازپرداخت ۲۴ ماهه.',
+                link: '#',
+            },
+            {
+                id: 8,
+                bank: 'صندوق نوآوری',
+                logo: '🚀',
+                title: 'وام ۵۰۰ میلیونی برای استارتاپ‌ها',
+                date: '۱۴۰۳/۰۷/۱۰',
+                summary: 'تسهیلات ویژه دانش‌بنیان با سود ۱٪ و تنفس ۱۲ ماهه!',
+                amount: '۵۰۰ میلیون',
+                rate: '۱٪',
+                duration: '۶۰ ماه',
+                minDeposit: 'نیاز به طرح توجیهی',
+                waitTime: '۱ ماه',
+                tags: ['special', 'new', 'hot'],
+                featured: true,
+                details: 'صندوق نوآوری و شکوفایی: وام ۵۰۰ میلیونی با سود استثنایی ۱٪ و ۱۲ ماه تنفس برای شرکت‌های دانش‌بنیان و استارتاپ‌ها.',
+                link: '#',
+            },
+        ];
+
+        // ============ دیتابیس شخصیت‌ها ============
+        const CHARACTERS = [
+            { icon: '🧙‍♂️', name: 'مرلین', rarity: 'افسانه‌ای', quote: 'جادوی سود مرکب رو آزاد کردی!' },
+            { icon: '🐉', name: 'اسماگ', rarity: 'حماسی', quote: 'گنجینه‌ات داره بزرگ میشه!' },
+            { icon: '⚔️', name: 'شاه آرتور', rarity: 'سلطنتی', quote: 'اکس‌کالیبورِ اقساط رو کشیدی!' },
+            { icon: '🧝‍♀️', name: 'گالادریل', rarity: 'الف', quote: 'نور سود تو رو راهنمایی می‌کنه!' },
+            { icon: '🦄', name: 'تک‌شاخ', rarity: 'جادویی', quote: 'رنگین‌کمانِ ثروت ظاهر شد!' },
+            { icon: '🏰', name: 'قلعه', rarity: 'افسانه‌ای', quote: 'قلعه‌ات مستحکم‌تر از همیشه!' },
+            { icon: '🧛', name: 'دراکولا', rarity: 'تاریک', quote: 'بدهی‌ها ناپدید میشن!' },
+            { icon: '🧜‍♀️', name: 'پری دریایی', rarity: 'اقیانوسی', quote: 'اقساط تو آب شدن!' },
+            { icon: '🦸', name: 'سوپرمن', rarity: 'قهرمان', quote: 'دنیای مالی رو نجات دادی!' },
+            { icon: '👑', name: 'ملکه برفی', rarity: 'یخی', quote: 'بدهی‌ها رو فریز کن!' },
+            { icon: '🐲', name: 'اژدهای چینی', rarity: 'شرقی', quote: 'شانس و ثروت میاد!' },
+            { icon: '🌟', name: 'ستاره', rarity: 'کیهانی', quote: 'آرزوی پرداخت آخر برآورده شد!' },
+        ];
+
+        // ============ State ============
+        let installments = [];
+        let unlockedCharacters = [];
+        let chartInstance = null;
+        let currentFilter = 'all';
+
+        function loadData() {
+            const savedInstallments = localStorage.getItem('installments_v2');
+            const savedUnlocked = localStorage.getItem('unlockedCharacters_v2');
+            if (savedInstallments) installments = JSON.parse(savedInstallments);
+            if (savedUnlocked) unlockedCharacters = JSON.parse(savedUnlocked);
+        }
+
+        function saveData() {
+            localStorage.setItem('installments_v2', JSON.stringify(installments));
+            localStorage.setItem('unlockedCharacters_v2', JSON.stringify(unlockedCharacters));
+        }
+
+        function setDefaultData() {
+            if (installments.length === 0) {
+                installments = [
+                    { id: 1, name: 'وام ۱', amount: 22.53, totalMonths: 12, paidMonths: [1, 2, 3],
+                        completed: false, characterUnlocked: true },
+                    { id: 2, name: 'وام ۲', amount: 15.37, totalMonths: 18, paidMonths: [1, 2],
+                        completed: false, characterUnlocked: false },
+                    { id: 3, name: 'وام ۳', amount: 11.70, totalMonths: 24, paidMonths: [1], completed: false,
+                        characterUnlocked: false },
+                    { id: 4, name: 'وام ۴ (فارابی)', amount: 9.71, totalMonths: 30, paidMonths: [],
+                        completed: false, characterUnlocked: false },
+                    { id: 5, name: 'وام ۵ (ملت)', amount: 13.00, totalMonths: 24, paidMonths: [],
+                        completed: false, characterUnlocked: false },
+                ];
+                unlockedCharacters = CHARACTERS.slice(0, 1);
+                saveData();
+            }
+        }
+
+        // ============ تب‌ها ============
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            event.target.classList.add('active');
+            if (tabName === 'chart') renderChart();
+        }
+
+        // ============ خبرخوان ============
+        function filterNews(filter, btn) {
+            if (filter && filter !== 'search') currentFilter = filter;
+            if (btn) {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            }
+            renderNews();
+        }
+
+        function renderNews() {
+            const searchTerm = (document.getElementById('searchInput').value || '').toLowerCase();
+            let filtered = NEWS_DATA;
+
+            if (currentFilter === 'hot') filtered = NEWS_DATA.filter(n => n.featured);
+            if (currentFilter === 'new') filtered = NEWS_DATA.filter(n => n.tags.includes('new'));
+            if (currentFilter === 'bank') filtered = NEWS_DATA.filter(n => n.tags.includes('bank'));
+            if (currentFilter === 'special') filtered = NEWS_DATA.filter(n => n.tags.includes('special'));
+
+            if (searchTerm) {
+                filtered = filtered.filter(n =>
+                    n.bank.toLowerCase().includes(searchTerm) ||
+                    n.title.toLowerCase().includes(searchTerm) ||
+                    n.summary.toLowerCase().includes(searchTerm) ||
+                    n.tags.some(t => t.includes(searchTerm))
+                );
+            }
+
+            const feed = document.getElementById('newsFeed');
+            feed.innerHTML = filtered.map(n => `
+                <div class="news-card ${n.featured ? 'featured' : ''}" onclick="showNewsDetail(${n.id})">
+                    <div class="news-header">
+                        <span><span class="bank-logo">${n.logo}</span><span class="bank-name">${n.bank}</span></span>
+                        <span class="news-date">${n.date}</span>
+                    </div>
+                    <h3>${n.title}</h3>
+                    <p style="color:#aaa;font-size:0.85em;line-height:1.5;">${n.summary}</p>
+                    <div class="news-details">
+                        <span class="detail-item">💰 <strong>${n.amount}</strong></span>
+                        <span class="detail-item">📊 <strong>${n.rate}</strong></span>
+                        <span class="detail-item">📅 <strong>${n.duration}</strong></span>
+                    </div>
+                    <div class="news-tags">
+                        ${n.tags.map(t => {
+                            if (t === 'hot') return '<span class="news-tag warning">🔥 داغ</span>';
+                            if (t === 'new') return '<span class="news-tag new">🆕 جدید</span>';
+                            if (t === 'special') return '<span class="news-tag">⭐ ویژه</span>';
+                            return '<span class="news-tag">🏦 بانکی</span>';
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            if (filtered.length === 0) {
+                feed.innerHTML = '<div style="text-align:center;color:#aaa;padding:40px;">😢 طرحی پیدا نشد! فیلترها رو تغییر بده.</div>';
+            }
+        }
+
+        function showNewsDetail(id) {
+            const news = NEWS_DATA.find(n => n.id === id);
+            if (!news) return;
+            document.getElementById('newsModalContent').innerHTML = `
+                <span style="font-size:3em;">${news.logo}</span>
+                <h2 style="color:#ffd700;margin:10px 0;">${news.bank}</h2>
+                <h3 style="color:#fff;">${news.title}</h3>
+                <p style="color:#ccc;line-height:1.8;margin:15px 0;">${news.details}</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px 0;">
+                    <span class="detail-item" style="background:rgba(255,215,0,0.2);">💰 ${news.amount}</span>
+                    <span class="detail-item" style="background:rgba(255,215,0,0.2);">📊 ${news.rate}</span>
+                    <span class="detail-item" style="background:rgba(255,215,0,0.2);">📅 ${news.duration}</span>
+                    <span class="detail-item" style="background:rgba(255,215,0,0.2);">⏳ ${news.waitTime} انتظار</span>
+                </div>
+                <button class="modal-btn" onclick="closeNewsModal()">❌ بستن</button>
+                <button class="modal-btn" style="background:linear-gradient(135deg,#34e89e,#0f3443);margin-right:8px;" onclick="addFromNews('${news.amount}', '${news.bank}')">➕ افزودن به اقساط</button>
+            `;
+            document.getElementById('newsModal').style.display = 'flex';
+        }
+
+        function closeNewsModal() {
+            document.getElementById('newsModal').style.display = 'none';
+        }
+
+        function addFromNews(amountStr, bankName) {
+            const amount = parseFloat(amountStr.replace(/[^\d.]/g, '')) || 100;
+            const monthlyAmount = amount / 24;
+            installments.push({
+                id: Date.now(),
+                name: 'وام ' + bankName,
+                amount: parseFloat(monthlyAmount.toFixed(2)),
+                totalMonths: 24,
+                paidMonths: [],
+                completed: false,
+                characterUnlocked: false,
+            });
+            saveData();
+            renderAll();
+            closeNewsModal();
+            switchTab('game');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById('tab-game').classList.add('active');
+            showParticles('📰💰✨');
+        }
+
+        // ============ بازی اقساط ============
+        function payInstallment(id, month) {
+            const inst = installments.find(i => i.id === id);
+            if (!inst || inst.paidMonths.includes(month)) return;
+            inst.paidMonths.push(month);
+            if (inst.paidMonths.length >= inst.totalMonths) inst.completed = true;
+
+            if (!inst.characterUnlocked && (Math.random() < 0.4 || inst.completed)) {
+                inst.characterUnlocked = true;
+                const char = CHARACTERS[unlockedCharacters.length % CHARACTERS.length];
+                if (!unlockedCharacters.find(c => c.name === char.name)) {
+                    unlockedCharacters.push(char);
+                    showRewardModal(char);
+                    showParticles('🌟💫✨⭐🎉🏆');
+                }
+            } else {
+                showParticles('💰✨');
+            }
+            saveData();
+            renderAll();
+        }
+
+        function showRewardModal(char) {
+            document.getElementById('modalCharacter').textContent = char.icon;
+            document.getElementById('modalTitle').textContent = char.name + ' (' + char.rarity + ')';
+            document.getElementById('modalText').textContent = char.quote;
+            document.getElementById('rewardModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('rewardModal').style.display = 'none';
+        }
+
+        function resetAll() {
+            if (confirm('همه اقساط و قهرمان‌ها پاک بشن؟ 😢')) {
+                installments = [];
+                unlockedCharacters = [];
+                localStorage.clear();
+                renderAll();
+            }
+        }
+
+        function showParticles(emojis) {
+            const container = document.getElementById('particlesContainer');
+            [...emojis].forEach((emoji, i) => {
+                setTimeout(() => {
+                    const p = document.createElement('span');
+                    p.className = 'particle';
+                    p.textContent = emoji;
+                    p.style.left = Math.random() * 100 + '%';
+                    p.style.animationDuration = (1 + Math.random() * 2) + 's';
+                    container.appendChild(p);
+                    setTimeout(() => p.remove(), 2500);
+                }, i * 50);
+            });
+        }
+
+        // ============ رندر ============
+        function renderAll() {
+            renderCollection();
+            renderInstallments();
+            if (document.getElementById('tab-chart').classList.contains('active')) renderChart();
+        }
+
+        function renderCollection() {
+            const grid = document.getElementById('miniCollection');
+            grid.innerHTML = CHARACTERS.map(c => {
+                const unlocked = unlockedCharacters.find(u => u.name === c.name);
+                return `<span class="mini-char ${unlocked ? '' : 'locked'}" title="${unlocked ? c.name + ' - ' + c.rarity : '???'}">${unlocked ? c.icon : '🔒'}</span>`;
+            }).join('');
+            document.getElementById('unlockedCount').textContent = unlockedCharacters.length;
+            document.getElementById('totalCount').textContent = CHARACTERS.length;
+            document.getElementById('progressBar').style.width = (unlockedCharacters.length / CHARACTERS.length *
+                100) + '%';
+        }
+
+        function renderInstallments() {
+            const list = document.getElementById('installmentList');
+            if (installments.length === 0) {
+                list.innerHTML =
+                    '<div style="text-align:center;color:#aaa;padding:30px;">📝 هیچ قسطی نیست! از خبرخوان یه وام اضافه کن.</div>';
+                return;
+            }
+            list.innerHTML = installments.map(inst => {
+                const paid = inst.paidMonths.length;
+                const total = inst.totalMonths;
+                const percent = Math.round((paid / total) * 100);
+                return `
+                    <div class="installment-item ${inst.completed ? 'paid' : ''}">
+                        <div>
+                            <strong style="color:#ffd700;">${inst.name}</strong>
+                            <span style="color:#aaa;font-size:0.8em;">(${paid}/${total})</span>
+                            ${inst.characterUnlocked ? '<br><span style="color:#ffd700;font-size:0.7em;">🎖️ قهرمان آزاد شد!</span>' : ''}
+                            <div class="progress-bar-bg" style="margin-top:4px;">
+                                <div class="progress-bar-fill" style="width:${percent}%;${inst.completed ? 'background:#34e89e;' : ''}"></div>
+                            </div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <span style="color:#ffd700;font-weight:bold;">${inst.amount}M</span>
+                            ${!inst.completed ? `<button class="pay-btn" onclick="payInstallment(${inst.id}, ${paid + 1})">💰 پرداخت</button>` : '<span style="color:#34e89e;">✅</span>'}
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderChart() {
+            const ctx = document.getElementById('progressChart');
+            if (!ctx || typeof Chart === 'undefined') { setTimeout(renderChart, 500); return; }
+            if (chartInstance) chartInstance.destroy();
+
+            const maxMonths = Math.max(1, ...installments.map(i => i.totalMonths), 12);
+            const labels = [],
+                paidData = [],
+                remainData = [];
+            for (let m = 1; m <= maxMonths; m++) {
+                labels.push('ماه ' + m);
+                let p = 0,
+                    r = 0;
+                installments.forEach(i => {
+                    if (i.paidMonths.includes(m)) p += i.amount;
+                    if (m <= i.totalMonths && !i.paidMonths.includes(m)) r += i.amount;
+                });
+                paidData.push(p);
+                remainData.push(r);
+            }
+
+            chartInstance = new Chart(ctx.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: '✅ پرداخت شده', data: paidData, backgroundColor: '#34e89e',
+                            borderRadius: 6 },
+                        { label: '📝 باقی‌مونده', data: remainData,
+                            backgroundColor: 'rgba(255,215,0,0.4)', borderRadius: 6 },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    stacked: true,
+                    plugins: { legend: { position: 'bottom', labels: { color: '#ccc' } } },
+                    scales: {
+                        y: { ticks: { color: '#aaa', callback: v => v + 'M' },
+                        grid: { color: 'rgba(255,255,255,0.05)' } },
+                        x: { ticks: { color: '#aaa' }, grid: { display: false } },
+                    },
+                },
+            });
+        }
+
+        // ============ Init ============
+        loadData();
+        setDefaultData();
+        renderAll();
+        renderNews();
+    </script>
+</body>
+</html>
